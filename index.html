@@ -155,6 +155,7 @@
     <button class="qbtn" data-days="90">近 90 天</button>
     <div class="refresh">
       <span class="rmsg" id="rmsg"></span>
+      <span class="rmsg" title="切回本页时会自动比对一次数据版本，有更新则刷新">· 切回自动同步</span>
       <button class="rbtn" id="refreshBtn" title="重新拉取最新发布的数据">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
         手动刷新
@@ -512,8 +513,10 @@ $('#applyBtn').addEventListener('click',applyCustom);
 $('#dStart').addEventListener('change',applyCustom);
 $('#dEnd').addEventListener('change',applyCustom);
 
-$('#refreshBtn').addEventListener('click',async ()=>{
-  const btn=$('#refreshBtn'); btn.classList.add('spin'); $('#rmsg').textContent='正在重新拉取…';
+/* 共用的刷新逻辑：silent=true 时不显示 loading 文案，仅在有变化时更新 */
+async function refreshData(silent){
+  const btn=$('#refreshBtn');
+  if(!silent){ btn.classList.add('spin'); $('#rmsg').textContent='正在重新拉取…'; }
   const i0=dayIdx($('#dStart').value), i1=dayIdx($('#dEnd').value);
   try{
     const fresh=await load(true);
@@ -521,17 +524,28 @@ $('#refreshBtn').addEventListener('click',async ()=>{
     DATA=fresh;
     $('#gen').textContent=DATA.meta.generated_at;
     $('#until').textContent=DATA.meta.data_until;
-    render(i0<0?DATA.daily.dates.length-30:i0, i1<0?DATA.daily.dates.length-1:i1);
-    $('#rmsg').textContent = before===DATA.meta.generated_at
+    if(before!==DATA.meta.generated_at || !silent){
+      render(i0<0?DATA.daily.dates.length-30:i0, i1<0?DATA.daily.dates.length-1:i1);
+    }
+    const msg = before===DATA.meta.generated_at
       ? '已同步，数据版本未变化（'+DATA.meta.generated_at+'）'
       : '已更新到 '+DATA.meta.generated_at;
+    $('#rmsg').textContent = silent && before===DATA.meta.generated_at ? '' : msg;
+    if(msg && !silent) setTimeout(()=>{$('#rmsg').textContent='';},6000);
   }catch(e){
-    $('#rmsg').textContent='刷新失败：'+e.message;
+    if(!silent) $('#rmsg').textContent='刷新失败：'+e.message;
   }finally{
     btn.classList.remove('spin');
-    setTimeout(()=>{$('#rmsg').textContent='';},6000);
   }
+}
+
+$('#refreshBtn').addEventListener('click',()=>refreshData(false));
+
+/* 切回页面时静默同步一次（不轮询、不假装实时） */
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible' && DATA) refreshData(true);
 });
+window.addEventListener('focus',()=>{ if(DATA) refreshData(true); });
 
 /* ---------- boot ---------- */
 (async function(){
