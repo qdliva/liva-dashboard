@@ -88,6 +88,14 @@
   .st.a{background:rgba(52,211,153,.14);color:var(--green)}
   .st.b{background:rgba(34,211,238,.14);color:var(--cyan)}
 
+  /* p4p stats */
+  .p4pstats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+  .p4pstats div{background:#0d1628;border:1px solid #1a2540;border-radius:8px;padding:8px 10px}
+  .p4pstats .pl{font-size:10.5px;color:var(--dim);white-space:nowrap}
+  .p4pstats .pv{font-size:17px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+  .p4pstats .pv small{font-size:11px;color:var(--dim);font-weight:500}
+  .p4pstats .pm{font-size:10px;margin-top:2px}
+
   footer{margin-top:14px;font-size:11px;color:var(--dim2);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   footer b{color:var(--dim);font-weight:500}
 
@@ -152,6 +160,16 @@
         <h3>每日询盘 <em>询盘个数</em></h3>
         <svg class="chart" id="inqbar" viewBox="0 0 900 120" preserveAspectRatio="none" style="height:120px"></svg>
       </div>
+
+      <div class="card">
+        <h3>直通车（全站推）<em>每日花费与全站商机</em></h3>
+        <div class="p4pstats" id="p4pstats"></div>
+        <div class="legend">
+          <span><i style="background:#fbbf24"></i>花费（元）</span>
+          <span><i style="background:#a78bfa"></i>全站商机（个）</span>
+        </div>
+        <svg class="chart" id="p4pbar" viewBox="0 0 900 190" preserveAspectRatio="none" style="height:190px"></svg>
+      </div>
     </div>
 
     <div class="col">
@@ -177,7 +195,7 @@
 </div>
 
 <script>
-const DATA = {"generated_at":"2026-12-24 18:50","data_until":"2026-12-22","cur_label":"近30天 11-23 ~ 12-22","prev_label":"上30天 10-24 ~ 11-22","cur":{"visitors":2409,"page_views":4971,"exposures":130939,"clicks":3626,"inquiries":103,"leads":339,"orders":4,"gmv":14273,"prev_gmv_note":38033.02},"prev":{"visitors":1265,"page_views":2673,"exposures":59799,"clicks":1616,"inquiries":27,"leads":206,"orders":1,"gmv":38033.02},"extra":{"avg_reply_seconds":42,"five_min_reply_rate":0.759,"five_min_reply_rate_30d_ago":0.6473,"avg_stay_seconds":41,"avg_pv":2.07,"visitor_detail_n":2429},"trend":{"dates":["10-24","10-25","10-26","10-27","10-28","10-29","10-30","10-31","11-01","11-02","11-03","11-04","11-05","11-06","11-07","11-08","11-09","11-10","11-11","11-12","11-13","11-14","11-15","11-16","11-17","11-18","11-19","11-20","11-21","11-22","11-23","11-24","11-25","11-26","11-27","11-28","11-29","11-30","12-01","12-02","12-03","12-04","12-05","12-06","12-07","12-08","12-09","12-10","12-11","12-12","12-13","12-14","12-15","12-16","12-17","12-18","12-19","12-20","12-21","12-22"],"visitors":[25,19,19,27,27,40,25,21,26,29,16,17,23,41,47,68,66,76,61,55,44,56,81,57,71,44,59,37,40,48,60,66,78,51,87,101,92,72,94,69,74,86,77,106,107,102,94,78,49,59,58,78,80,55,58,62,65,103,134,114],"leads":[6,1,5,7,6,7,3,4,4,10,6,6,7,4,4,7,12,11,8,7,10,7,13,13,7,7,5,7,4,8,12,9,7,9,7,17,15,8,9,9,11,8,8,15,14,9,13,13,9,6,5,12,14,18,18,11,13,12,13,15],"inquiries":[0,0,1,0,0,3,0,1,1,3,0,0,1,0,0,1,2,2,0,1,1,2,1,1,2,1,0,3,0,0,2,0,3,2,4,6,4,2,3,2,2,0,8,6,5,2,4,4,3,1,0,3,7,4,2,3,10,4,3,4]},"channels":[{"name":"其他","cur":959,"prev":361},{"name":"搜索","cur":889,"prev":433},{"name":"系统推荐","cur":432,"prev":247},{"name":"店内","cur":337,"prev":166},{"name":"直接访问","cur":239,"prev":234},{"name":"询盘","cur":157,"prev":91},{"name":"站外","cur":56,"prev":64},{"name":"会场","cur":28,"prev":37},{"name":"站内收藏","cur":26,"prev":15},{"name":"信保","cur":19,"prev":9}],"countries":[{"name":"美国","code":"US","uv":371},{"name":"西班牙","code":"ES","uv":238},{"name":"墨西哥","code":"MX","uv":98},{"name":"法国","code":"FR","uv":75},{"name":"菲律宾","code":"PH","uv":72},{"name":"意大利","code":"IT","uv":67},{"name":"巴西","code":"BR","uv":58},{"name":"加拿大","code":"CA","uv":52},{"name":"委内瑞拉","code":"VE","uv":50},{"name":"澳大利亚","code":"AU","uv":47},{"name":"英国","code":"GB","uv":44},{"name":"德国","code":"DE","uv":42}],"products":[{"name":"Commercial Gym 3-in-1 Multi-Function Trainer Smith Machine Squat Rack","stage":"优品","imp":143,"clk":5,"vis":11,"inq":0},{"name":"Liva HIIT / Functional Circuit Training Set for Commercial Gym","stage":"优品","imp":142,"clk":2,"vis":28,"inq":2},{"name":"Liva Model 0007 Commercial Electric Treadmill LED 0.5-22km/h","stage":"优品","imp":126,"clk":8,"vis":10,"inq":1},{"name":"Leverage Chest Shoulder Combo Machine, Plate Loaded Dual Function","stage":"优品","imp":114,"clk":2,"vis":7,"inq":0},{"name":"Liva LW-001 Electric Treadmill with LCD Screen","stage":"潜力优品","imp":113,"clk":5,"vis":4,"inq":0},{"name":"Liva LW-059 Magnetic Spin Bike, Ultra Silent Flywheel","stage":"潜力优品","imp":104,"clk":0,"vis":0,"inq":0},{"name":"Commercial 6 Post Cable Crossover Machine R07","stage":"潜力优品","imp":84,"clk":1,"vis":3,"inq":0},{"name":"Race Prep Sled Push Kit, Dual Upright Grip Push Sled","stage":"优品","imp":72,"clk":2,"vis":3,"inq":0}],"diag":[{"lvl":"good","tag":"流量","text":"访客 2,409 人，环比 +90.4%；12-21 单日 134 人为近 30 天峰值，11 月中旬起流量翻倍。"},{"lvl":"good","tag":"转化","text":"询盘 103 个，环比 +281%，增速远高于访客（+90%），询盘获取效率明显改善。"},{"lvl":"warn","tag":"成交","text":"信保 GMV $14,273，环比 -62.5%：上周期含 11-20 单笔 $29,950 大单，剔除后本周期实际增长。"},{"lvl":"warn","tag":"波动","text":"12-11 ~ 12-13 访客回落至 49 / 59 / 58，12-13 询盘 0 个；随后 12-20 起回升至 100+。"},{"lvl":"good","tag":"响应","text":"平均回复时长 42 秒（区间 42~51 秒），5 分钟回复率 75.9%，较 30 天前的 64.7% 持续提升。"},{"lvl":"info","tag":"渠道","text":"搜索 889 人为第一可识别来源（28.3%），其他 959 人属未归类流量，建议在数据参谋核对渠道口径。"},{"lvl":"info","tag":"市场","text":"买家来源 TOP5：美国 371、西班牙 238、墨西哥 98、法国 75、菲律宾 72（访客人次，非区间去重）。"},{"lvl":"warn","tag":"商品","text":"曝光 TOP1 器械 143 次曝光仅 5 次点击；LW-059 动感单车 104 曝光 0 点击，需优化主图与标题。"}]};
+const DATA = {"generated_at":"2026-12-24 18:50","data_until":"2026-12-22","cur_label":"近30天 11-23 ~ 12-22","prev_label":"上30天 10-24 ~ 11-22","cur":{"visitors":2409,"page_views":4971,"exposures":130939,"clicks":3626,"inquiries":103,"leads":339,"orders":4,"gmv":14273,"prev_gmv_note":38033.02},"prev":{"visitors":1265,"page_views":2673,"exposures":59799,"clicks":1616,"inquiries":27,"leads":206,"orders":1,"gmv":38033.02},"extra":{"avg_reply_seconds":42,"five_min_reply_rate":0.759,"five_min_reply_rate_30d_ago":0.6473,"avg_stay_seconds":41,"avg_pv":2.07,"visitor_detail_n":2429},"trend":{"dates":["10-24","10-25","10-26","10-27","10-28","10-29","10-30","10-31","11-01","11-02","11-03","11-04","11-05","11-06","11-07","11-08","11-09","11-10","11-11","11-12","11-13","11-14","11-15","11-16","11-17","11-18","11-19","11-20","11-21","11-22","11-23","11-24","11-25","11-26","11-27","11-28","11-29","11-30","12-01","12-02","12-03","12-04","12-05","12-06","12-07","12-08","12-09","12-10","12-11","12-12","12-13","12-14","12-15","12-16","12-17","12-18","12-19","12-20","12-21","12-22"],"visitors":[25,19,19,27,27,40,25,21,26,29,16,17,23,41,47,68,66,76,61,55,44,56,81,57,71,44,59,37,40,48,60,66,78,51,87,101,92,72,94,69,74,86,77,106,107,102,94,78,49,59,58,78,80,55,58,62,65,103,134,114],"leads":[6,1,5,7,6,7,3,4,4,10,6,6,7,4,4,7,12,11,8,7,10,7,13,13,7,7,5,7,4,8,12,9,7,9,7,17,15,8,9,9,11,8,8,15,14,9,13,13,9,6,5,12,14,18,18,11,13,12,13,15],"inquiries":[0,0,1,0,0,3,0,1,1,3,0,0,1,0,0,1,2,2,0,1,1,2,1,1,2,1,0,3,0,0,2,0,3,2,4,6,4,2,3,2,2,0,8,6,5,2,4,4,3,1,0,3,7,4,2,3,10,4,3,4]},"channels":[{"name":"其他","cur":959,"prev":361},{"name":"搜索","cur":889,"prev":433},{"name":"系统推荐","cur":432,"prev":247},{"name":"店内","cur":337,"prev":166},{"name":"直接访问","cur":239,"prev":234},{"name":"询盘","cur":157,"prev":91},{"name":"站外","cur":56,"prev":64},{"name":"会场","cur":28,"prev":37},{"name":"站内收藏","cur":26,"prev":15},{"name":"信保","cur":19,"prev":9}],"countries":[{"name":"美国","code":"US","uv":371},{"name":"西班牙","code":"ES","uv":238},{"name":"墨西哥","code":"MX","uv":98},{"name":"法国","code":"FR","uv":75},{"name":"菲律宾","code":"PH","uv":72},{"name":"意大利","code":"IT","uv":67},{"name":"巴西","code":"BR","uv":58},{"name":"加拿大","code":"CA","uv":52},{"name":"委内瑞拉","code":"VE","uv":50},{"name":"澳大利亚","code":"AU","uv":47},{"name":"英国","code":"GB","uv":44},{"name":"德国","code":"DE","uv":42}],"products":[{"name":"Commercial Gym 3-in-1 Multi-Function Trainer Smith Machine Squat Rack","stage":"优品","imp":143,"clk":5,"vis":11,"inq":0},{"name":"Liva HIIT / Functional Circuit Training Set for Commercial Gym","stage":"优品","imp":142,"clk":2,"vis":28,"inq":2},{"name":"Liva Model 0007 Commercial Electric Treadmill LED 0.5-22km/h","stage":"优品","imp":126,"clk":8,"vis":10,"inq":1},{"name":"Leverage Chest Shoulder Combo Machine, Plate Loaded Dual Function","stage":"优品","imp":114,"clk":2,"vis":7,"inq":0},{"name":"Liva LW-001 Electric Treadmill with LCD Screen","stage":"潜力优品","imp":113,"clk":5,"vis":4,"inq":0},{"name":"Liva LW-059 Magnetic Spin Bike, Ultra Silent Flywheel","stage":"潜力优品","imp":104,"clk":0,"vis":0,"inq":0},{"name":"Commercial 6 Post Cable Crossover Machine R07","stage":"潜力优品","imp":84,"clk":1,"vis":3,"inq":0},{"name":"Race Prep Sled Push Kit, Dual Upright Grip Push Sled","stage":"优品","imp":72,"clk":2,"vis":3,"inq":0}],"p4p":{"days_cur":30,"cur":{"cost":7956.36,"imps":79728,"clicks":2284,"ctr":2.86,"cpc":3.48,"inq":55,"tm":88,"leads":112,"lead_cost":71.04,"orders":0},"prev":{"cost":2741.71,"imps":23560,"clicks":739,"ctr":3.14,"cpc":3.71,"inq":9,"tm":31,"leads":35,"lead_cost":78.33,"orders":0,"days":17},"dates":["11-23","11-24","11-25","11-26","11-27","11-28","11-29","11-30","12-01","12-02","12-03","12-04","12-05","12-06","12-07","12-08","12-09","12-10","12-11","12-12","12-13","12-14","12-15","12-16","12-17","12-18","12-19","12-20","12-21","12-22"],"cost":[246.22,130.42,101.95,74.68,219.67,132.78,361.6,235.21,239.97,287.76,357.43,251.55,283.82,410.84,341.01,432.58,308.43,260.98,289.9,291.62,378.07,335.52,185.47,156.89,198.05,201.56,209.77,269.76,405.82,357.03],"leads":[0,2,3,0,3,8,4,3,3,4,2,4,5,6,4,5,5,4,2,2,1,1,4,3,4,4,7,8,5,6]},"diag":[{"lvl":"good","tag":"流量","text":"访客 2,409 人，环比 +90.4%；12-21 单日 134 人为近 30 天峰值，11 月中旬起流量翻倍。"},{"lvl":"good","tag":"转化","text":"询盘 103 个，环比 +281%，增速远高于访客（+90%），询盘获取效率明显改善。"},{"lvl":"warn","tag":"成交","text":"信保 GMV $14,273，环比 -62.5%：上周期含 11-20 单笔 $29,950 大单，剔除后本周期实际增长。"},{"lvl":"warn","tag":"波动","text":"12-11 ~ 12-13 访客回落至 49 / 59 / 58，12-13 询盘 0 个；随后 12-20 起回升至 100+。"},{"lvl":"good","tag":"响应","text":"平均回复时长 42 秒（区间 42~51 秒），5 分钟回复率 75.9%，较 30 天前的 64.7% 持续提升。"},{"lvl":"info","tag":"渠道","text":"搜索 889 人为第一可识别来源（28.3%），其他 959 人属未归类流量，建议在数据参谋核对渠道口径。"},{"lvl":"info","tag":"市场","text":"买家来源 TOP5：美国 371、西班牙 238、墨西哥 98、法国 75、菲律宾 72（访客人次，非区间去重）。"},{"lvl":"good","tag":"直通车","text":"全站推花费 ¥7,956，全站商机 112 个（环比 +220%），商机成本从 ¥78.33 降到 ¥71.04，点击率 2.86%。"},{"lvl":"warn","tag":"直通车","text":"直通车订单 0 单：询盘 55 + TM 88 共 143 个商机入口，尚无成交转化；12-08、12-21 单日花费超 ¥400。"},{"lvl":"warn","tag":"商品","text":"曝光 TOP1 器械 143 次曝光仅 5 次点击；LW-059 动感单车 104 曝光 0 点击，需优化主图与标题。"}]};
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -311,6 +329,51 @@ $('#products').innerHTML = DATA.products.map(x=>`
     s+=`<text x="${(pl+gap*i+gap/2).toFixed(1)}" y="${H-4}" fill="#4d5e78" font-size="9.5" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${dates[i]}</text>`;
   });
   document.getElementById('inqbar').innerHTML=s;
+})();
+
+/* ---------- p4p ---------- */
+(function(){
+  if(!DATA.p4p) return;
+  const a=DATA.p4p.cur, b=DATA.p4p.prev;
+  const stats=[
+    {l:'花费', v:'¥'+fmt(a.cost), d:pct(a.cost,b.cost), m:'上期 ¥'+fmt(b.cost)},
+    {l:'曝光量', v:fmt(a.imps), d:pct(a.imps,b.imps), m:'点击率 '+a.ctr+'%'},
+    {l:'点击量', v:fmt(a.clicks), d:pct(a.clicks,b.clicks), m:'CPC ¥'+a.cpc.toFixed(2)},
+    {l:'全站商机', v:fmt(a.leads), d:pct(a.leads,b.leads), m:'商机成本 ¥'+a.lead_cost.toFixed(2)},
+    {l:'询盘 / TM', v:a.inq+' / '+a.tm, d:null, m:'订单 '+a.orders},
+  ];
+  $('#p4pstats').innerHTML=stats.map(s=>`
+    <div>
+      <div class="pl">${s.l}</div>
+      <div class="pv">${s.v}</div>
+      <div class="pm">${s.d!==null?arrow(s.d):''}${s.m?' · '+s.m:''}</div>
+    </div>`).join('');
+
+  const W=900,H=190,pl=36,pr=12,pt=14,pb=22;
+  const dates=DATA.p4p.dates, cost=DATA.p4p.cost, leads=DATA.p4p.leads;
+  const n=dates.length, maxC=Math.max(...cost)*1.18, maxL=Math.max(...leads,1)*1.25;
+  const gap=(W-pl-pr)/n, bw=gap*0.56;
+  let s=`<defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#7c5a12" stop-opacity=".55"/>
+    </linearGradient></defs>`;
+  const yC=v=>H-pb-(H-pt-pb)*(v/maxC);
+  for(let k=0;k<=3;k++){
+    const v=maxC*k/3, yy=yC(v);
+    s+=`<line x1="${pl}" y1="${yy.toFixed(1)}" x2="${W-pr}" y2="${yy.toFixed(1)}" stroke="#18233a"/>`;
+    s+=`<text x="${pl-6}" y="${(yy+3.5).toFixed(1)}" fill="#4d5e78" font-size="9.5" text-anchor="end">${Math.round(v)}</text>`;
+  }
+  cost.forEach((v,i)=>{
+    const h=(H-pt-pb)*(v/maxC), xx=pl+gap*i+(gap-bw)/2, yy=H-pb-h;
+    s+=`<rect x="${xx.toFixed(1)}" y="${yy.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h,1).toFixed(1)}" rx="2" fill="url(#gp)"/>`;
+  });
+  // leads line on secondary axis
+  const yL=v=>H-pb-(H-pt-pb)*(v/maxL);
+  let ll='';
+  leads.forEach((v,i)=>{ const pt=`${(pl+gap*i+gap/2).toFixed(1)} ${yL(v).toFixed(1)}`; ll+=(i?` L ${pt}`:`M ${pt}`); });
+  s+=`<path d="${ll}" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linejoin="round"/>`;
+  leads.forEach((v,i)=>{ s+=`<circle cx="${(pl+gap*i+gap/2).toFixed(1)}" cy="${yL(v).toFixed(1)}" r="2.2" fill="#a78bfa"/>`; });
+  dates.forEach((d,i)=>{ if(i%5===0||i===n-1) s+=`<text x="${(pl+gap*i+gap/2).toFixed(1)}" y="${H-6}" fill="#4d5e78" font-size="9.5" text-anchor="middle">${d}</text>`; });
+  document.getElementById('p4pbar').innerHTML=s;
 })();
 </script>
 </body>
