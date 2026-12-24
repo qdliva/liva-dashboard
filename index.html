@@ -109,6 +109,24 @@
   .p4pstats .pv{font-size:17px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
   .p4pstats .pm{font-size:10px;margin-top:2px;color:var(--dim2)}
 
+  /* 责任到人 + 流量提升 */
+  .grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}
+  .note{font-size:10.5px;color:var(--dim2);margin-top:8px;line-height:1.5}
+  #acctTable td:first-child{max-width:none}
+  .who{display:flex;align-items:center;gap:8px}
+  .who i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#04121c;background:linear-gradient(135deg,#22d3ee,#a78bfa);flex:0 0 auto}
+  .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .who b{font-weight:600;color:#e6edf7}
+  .sugs{display:flex;flex-direction:column;gap:9px}
+  .sug{display:flex;gap:10px;background:#0d1628;border:1px solid #1a2540;border-radius:10px;padding:10px 12px}
+  .sug .no{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;flex:0 0 auto;background:rgba(34,211,238,.14);color:var(--cyan)}
+  .sug.hi .no{background:rgba(244,63,94,.16);color:var(--pink)}
+  .sug.mid .no{background:rgba(251,191,36,.16);color:var(--amber)}
+  .sug .tt{font-size:12.5px;font-weight:600;color:#e6edf7;margin-bottom:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .sug .tt em{font-style:normal;font-size:10px;padding:1px 6px;border-radius:4px;background:#1a2740;color:#9fb4cd;font-weight:500}
+  .sug .dd{font-size:11.5px;color:#a9bdd6;line-height:1.55}
+  .sug .dd b{color:var(--cyan);font-weight:600}
+
   footer{margin-top:14px;font-size:11px;color:var(--dim2);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   footer b{color:var(--dim);font-weight:500}
 
@@ -118,11 +136,13 @@
     .kpis{grid-template-columns:repeat(4,1fr)}
     .grid{grid-template-columns:1fr 1fr}
     .grid .col:nth-child(2){grid-column:1/-1;order:-1}
+    .grid2{grid-template-columns:1fr}
   }
   @media (max-width:860px){
     .kpis{grid-template-columns:repeat(2,1fr)}
     .grid{grid-template-columns:1fr}
     .p4pstats{grid-template-columns:repeat(2,1fr)}
+    #acctTable{font-size:10.5px}
   }
 </style>
 </head>
@@ -221,6 +241,23 @@
           <tbody id="products"></tbody>
         </table>
       </div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h3>责任到人 <em>区间汇总 · 按成交额排序</em></h3>
+      <table id="acctTable">
+        <thead><tr><th>成员</th><th>曝光</th><th>点击</th><th>商机访客</th><th>成交额</th><th>订单</th><th>回复率</th><th>平均回复</th><th>5分钟回复率</th></tr></thead>
+        <tbody id="accounts"></tbody>
+      </table>
+      <div class="note">口径：数据参谋「员工经营效果」按天汇总；平均回复为区间内有回复记录的日均值（分钟）；成交额含起草与预付订单。</div>
+    </div>
+
+    <div class="card">
+      <h3>流量提升 <em id="sugCount"></em></h3>
+      <div id="suggestions" class="sugs"></div>
+      <div class="note">以上为根据当前区间数据按规则生成的优化提示（非平台官方原文）。</div>
     </div>
   </section>
 
@@ -494,6 +531,99 @@ function render(i0,i1){
     $('#diag').innerHTML=items.map(x=>`<div class="di ${x.lvl}"><span class="tag">${x.tag}</span>${x.text}</div>`).join('');
     $('#diagcount').textContent=items.length+' 条';
   })();
+
+  /* ---- 责任到人 ---- */
+  renderAccounts(i0,i1);
+  /* ---- 流量提升 ---- */
+  renderSuggestions(i0,i1,{cur,prv,hasPrev,rows,ctry,avgReply});
+}
+
+/* ---------- 责任到人 ---------- */
+function renderAccounts(i0,i1){
+  const A=DATA.accounts;
+  const tb=$('#accounts');
+  if(!A||!A.accounts||!A.accounts.length){
+    tb.innerHTML='<tr><td colspan="9" style="color:var(--dim2)">员工维度数据暂未接入</td></tr>';
+    return;
+  }
+  const list=A.accounts.filter(p=>p.name!=='全部账号').map(p=>{
+    const s=p.s, sl=(f)=>s[f].slice(i0,i1+1);
+    const sum=f=>sl(f).reduce((a,v)=>a+(v||0),0);
+    const avgPos=f=>{const v=sl(f).filter(x=>x!=null&&x>0); return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;};
+    return {name:p.name, imp:sum('impression'), clk:sum('clicks'), uv:sum('uvFbAtm'), amt:sum('rcvdAmt'),
+      ord:sum('prepayMordCnt')+sum('drawupMordCnt'), reply:avgPos('replyRate'), rtime:avgPos('replyAvgTime'), five:avgPos('fst5minReplyRate30d')};
+  }).sort((a,b)=>b.amt-a.amt||b.imp-a.imp);
+  const maxImp=Math.max(...list.map(x=>x.imp),1);
+  tb.innerHTML=list.map(p=>{
+    const ini=p.name.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();
+    const idle=p.imp===0&&p.amt===0;
+    return `<tr${idle?' style="opacity:.45"':''}>
+      <td><div class="who"><i>${ini}</i><span>${p.name}</span></div></td>
+      <td>${p.imp?fmt(p.imp):'—'}</td>
+      <td>${p.clk?fmt(p.clk):'—'}</td>
+      <td>${p.uv?fmt(p.uv):'—'}</td>
+      <td style="color:${p.amt?'var(--green)':'var(--dim2)'}">${p.amt?'$'+fmt(p.amt):'—'}</td>
+      <td>${p.ord||'—'}</td>
+      <td>${p.reply!=null?(p.reply*100).toFixed(1)+'%':'—'}</td>
+      <td>${p.rtime!=null?Math.round(p.rtime*60)+' 秒':'—'}</td>
+      <td>${p.five!=null?(p.five*100).toFixed(1)+'%':'—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ---------- 流量提升（规则自算） ---------- */
+function renderSuggestions(i0,i1,ctx){
+  const {cur,prv,hasPrev,rows,ctry,avgReply}=ctx;
+  const sug=[];
+  const short=s=>s.length>26?s.slice(0,26)+'…':s;
+
+  // 1. 商品点击率
+  const prods=(DATA.meta.products||[]);
+  const low=prods.filter(p=>p.imp>=60&&p.clk/p.imp<0.02).sort((a,b)=>b.imp-a.imp)[0];
+  if(low) sug.push({lvl:'hi',tag:'商品',act:'优化主图 / 标题',
+    text:`「${short(low.name)}」曝光 <b>${low.imp}</b> 次仅 <b>${low.clk}</b> 次点击（点击率 ${(low.clk/low.imp*100).toFixed(1)}%），建议更换首图并补齐核心关键词。`});
+
+  // 2. 直通车
+  const seg=DATA.p4p.slice(i0,i1+1).filter(x=>x);
+  if(seg.length){
+    const cost=seg.reduce((s,x)=>s+x.cost,0), leads=seg.reduce((s,x)=>s+x.leads,0), ord=seg.reduce((s,x)=>s+x.orders,0);
+    const cpl=leads?cost/leads:0;
+    if(leads===0) sug.push({lvl:'hi',tag:'直通车',act:'检查投放设置',text:`区间花费 <b>¥${fmt(cost)}</b> 但全站商机为 0，建议检查出价与关键词匹配。`});
+    else if(ord===0) sug.push({lvl:'hi',tag:'直通车',act:'优化落地页与询盘跟进',text:`花费 <b>¥${fmt(cost)}</b> 带来 <b>${fmt(leads)}</b> 个商机（商机成本 ¥${cpl.toFixed(2)}），但订单为 0，建议检查承接页与询盘转化路径。`});
+    else if(cpl>80) sug.push({lvl:'mid',tag:'直通车',act:'收窄低效词',text:`商机成本 ¥${cpl.toFixed(2)} 偏高，建议暂停高花费低商机计划。`});
+  } else {
+    sug.push({lvl:'mid',tag:'直通车',act:'开启投放',text:'当前区间没有直通车花费记录，如需放大流量可考虑开启全站推。'});
+  }
+
+  // 3. 渠道
+  const tot=rows.reduce((s,x)=>s+x.cur,0)||1;
+  const topCh=rows[0];
+  if(topCh && topCh.name==='其他' && topCh.cur/tot>0.25) sug.push({lvl:'mid',tag:'渠道',act:'核对渠道归因',
+    text:`「其他」渠道占访客 <b>${(topCh.cur/tot*100).toFixed(1)}%</b>，归因不清晰，建议在数据参谋核对来源后再做预算分配。`});
+  else if(topCh) sug.push({lvl:'low',tag:'渠道',act:'加大第一来源投入',
+    text:`「${topCh.name}」是第一来源（<b>${fmt(topCh.cur)}</b> 人次，占 ${(topCh.cur/tot*100).toFixed(1)}%），建议继续加投该渠道关键词。`});
+
+  // 4. 响应速度
+  if(avgReply!=null && avgReply>60) sug.push({lvl:'hi',tag:'响应',act:'提升回复速度',text:`平均回复 <b>${avgReply} 秒</b>，高于 60 秒，建议配置快捷短语与自动接待。`});
+  else if(avgReply!=null) sug.push({lvl:'low',tag:'响应',act:'保持',text:`平均回复 <b>${avgReply} 秒</b>，响应速度良好，可把 5 分钟回复率作为团队考核项。`});
+
+  // 5. 市场集中度
+  if(ctry.length){
+    const cTot=ctry.reduce((s,x)=>s+x.uv,0)||1;
+    const c0=ctry[0];
+    if(c0.uv/cTot>0.35) sug.push({lvl:'mid',tag:'市场',act:'拓展第二市场',text:`${c0.name} 占访客 <b>${(c0.uv/cTot*100).toFixed(1)}%</b>，集中度偏高，建议用多语言详情页拓展第二市场。`});
+  }
+
+  sug.sort((a,b)=>({hi:0,mid:1,low:2}[a.lvl]-{hi:0,mid:1,low:2}[b.lvl]));
+  $('#sugCount').textContent=sug.length+' 条建议';
+  $('#suggestions').innerHTML=sug.slice(0,5).map((x,i)=>`
+    <div class="sug ${x.lvl==='low'?'':x.lvl}">
+      <div class="no">${i+1}</div>
+      <div>
+        <div class="tt">${x.tag} · ${x.act}<em>${x.lvl==='hi'?'优先':x.lvl==='mid'?'建议':'参考'}</em></div>
+        <div class="dd">${x.text}</div>
+      </div>
+    </div>`).join('');
 }
 
 /* ---------- events ---------- */
