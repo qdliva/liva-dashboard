@@ -109,23 +109,75 @@
   .p4pstats .pv{font-size:17px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
   .p4pstats .pm{font-size:10px;margin-top:2px;color:var(--dim2)}
 
-  /* 责任到人 + 流量提升 */
-  .grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}
+  /* ===== 流量提升：行动条 ===== */
   .note{font-size:10.5px;color:var(--dim2);margin-top:8px;line-height:1.5}
-  #acctTable td:first-child{max-width:none}
-  .who{display:flex;align-items:center;gap:8px}
-  .who i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#04121c;background:linear-gradient(135deg,#22d3ee,#a78bfa);flex:0 0 auto}
-  .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .who b{font-weight:600;color:#e6edf7}
-  .sugs{display:flex;flex-direction:column;gap:9px}
-  .sug{display:flex;gap:10px;background:#0d1628;border:1px solid #1a2540;border-radius:10px;padding:10px 12px}
+  .actions{background:linear-gradient(180deg,#141a2e,#0d1324);border:1px solid #2a2440;border-radius:14px;padding:10px 14px 12px;margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(244,63,94,.12)}
+  .ahead{display:flex;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+  .abadge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:5px;background:linear-gradient(135deg,#f43f5e,#ec4899);color:#fff;letter-spacing:.5px}
+  .ahead b{font-size:13px;color:#e6edf7}
+  .ahint{font-size:10.5px;color:var(--dim2)}
+  .atoggle{margin-left:auto;background:none;border:1px solid #2a3d5c;color:#a9bdd6;border-radius:6px;padding:3px 10px;font-size:11px;cursor:pointer;font-family:inherit}
+  .atoggle:hover{border-color:var(--cyan);color:var(--cyan)}
+  .sugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .sug{display:flex;gap:10px;background:#0d1628;border:1px solid #1a2540;border-left:3px solid var(--cyan);border-radius:10px;padding:10px 12px;cursor:pointer;transition:.15s;text-align:left;font-family:inherit;color:inherit}
+  .sug:hover{border-color:#2f4a6e;transform:translateY(-1px);background:#101c33}
+  .sug.hi{border-left-color:var(--pink)} .sug.mid{border-left-color:var(--amber)}
+  .sug.extra{display:none} .actions.open .sug.extra{display:flex}
   .sug .no{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;flex:0 0 auto;background:rgba(34,211,238,.14);color:var(--cyan)}
   .sug.hi .no{background:rgba(244,63,94,.16);color:var(--pink)}
   .sug.mid .no{background:rgba(251,191,36,.16);color:var(--amber)}
   .sug .tt{font-size:12.5px;font-weight:600;color:#e6edf7;margin-bottom:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .sug .tt em{font-style:normal;font-size:10px;padding:1px 6px;border-radius:4px;background:#1a2740;color:#9fb4cd;font-weight:500}
+  .sug.hi .tt em{background:rgba(244,63,94,.16);color:var(--pink)}
+  .sug.mid .tt em{background:rgba(251,191,36,.16);color:var(--amber)}
   .sug .dd{font-size:11.5px;color:#a9bdd6;line-height:1.55}
   .sug .dd b{color:var(--cyan);font-weight:600}
+  .sug .go{margin-left:auto;align-self:center;color:var(--dim2);font-size:14px}
+  .flash{animation:fl 1.6s ease}
+  @keyframes fl{0%,60%{box-shadow:0 0 0 2px var(--cyan),0 0 24px rgba(34,211,238,.35)}100%{box-shadow:none}}
+
+  /* ===== 责任到人：排行卡 ===== */
+  .tabs{display:flex;gap:4px;background:#0b1322;border:1px solid #1b2740;border-radius:8px;padding:3px;margin-bottom:10px}
+  .tabs button{flex:1;background:none;border:none;color:var(--dim);font-size:11px;padding:5px 0;border-radius:6px;cursor:pointer;font-family:inherit}
+  .tabs button.on{background:rgba(34,211,238,.14);color:var(--cyan);font-weight:600}
+  .team{display:flex;flex-direction:column;gap:6px}
+  .mem{display:grid;grid-template-columns:18px 26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 8px;border-radius:9px;background:#0d1628;border:1px solid #1a2540;cursor:pointer;transition:.15s}
+  .mem:hover{border-color:var(--cyan);background:#101c33}
+  .mem.idle{opacity:.42}
+  .mem .rk{font-size:11px;color:var(--dim2);text-align:center;font-weight:700}
+  .mem.r1 .rk{color:#fbbf24} .mem.r2 .rk{color:#cbd5e1} .mem.r3 .rk{color:#d6a06b}
+  .mem .nm{min-width:0}
+  .mem .nm b{display:block;font-size:12px;font-weight:600;color:#e6edf7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mem .nm small{display:block;font-size:10px;color:var(--dim2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mem .bar{height:4px;background:#16223a;border-radius:2px;margin-top:4px;overflow:hidden}
+  .mem .bar i{display:block;height:100%;background:linear-gradient(90deg,#0891b2,#22d3ee);border-radius:2px}
+  .mem .val{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--cyan);text-align:right}
+  .who{display:flex;align-items:center;gap:8px}
+  .who i,.mem>i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#04121c;background:linear-gradient(135deg,#22d3ee,#a78bfa);flex:0 0 auto}
+
+  /* ===== 成员抽屉 ===== */
+  .mask{position:fixed;inset:0;background:rgba(3,6,12,.55);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+  .mask.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100vh;width:440px;max-width:92vw;background:#0b1220;border-left:1px solid #22314e;box-shadow:-20px 0 40px rgba(0,0,0,.45);transform:translateX(100%);transition:.25s;z-index:41;padding:18px 18px 24px;overflow-y:auto}
+  .drawer.on{transform:none}
+  .dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .who.big i{width:40px;height:40px;font-size:14px}
+  .who.big b{display:block;font-size:16px;color:#e6edf7}
+  .who.big span{display:block;font-size:11px;color:var(--dim);margin-top:2px}
+  .dclose{background:none;border:1px solid #2a3d5c;color:#cfe0f5;width:30px;height:30px;border-radius:8px;font-size:18px;cursor:pointer}
+  .dclose:hover{border-color:var(--cyan);color:var(--cyan)}
+  .dstats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+  .dstats div{background:#0d1628;border:1px solid #1a2540;border-radius:9px;padding:9px 11px}
+  .dstats .pl{font-size:10.5px;color:var(--dim)}
+  .dstats .pv{font-size:18px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+  .dstats .pm{font-size:10px;color:var(--dim2);margin-top:2px}
+  .dsec{font-size:12px;color:#cfe0f5;font-weight:600;margin:12px 0 8px;display:flex;align-items:center;gap:7px}
+  .dsec:before{content:"";width:3px;height:11px;background:var(--cyan);border-radius:2px}
+  .cmp{display:grid;grid-template-columns:76px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:11px;margin-bottom:6px;color:#b9c9dd}
+  .cmp .tr{height:8px;background:#141f35;border-radius:4px;overflow:hidden}
+  .cmp .tr i{display:block;height:100%;background:#33455f;border-radius:4px}
+  .cmp.me .tr i{background:linear-gradient(90deg,#0891b2,#22d3ee)} .cmp.me{color:var(--cyan);font-weight:600}
+  .cmp span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 
   footer{margin-top:14px;font-size:11px;color:var(--dim2);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   footer b{color:var(--dim);font-weight:500}
@@ -136,13 +188,14 @@
     .kpis{grid-template-columns:repeat(4,1fr)}
     .grid{grid-template-columns:1fr 1fr}
     .grid .col:nth-child(2){grid-column:1/-1;order:-1}
-    .grid2{grid-template-columns:1fr}
+    .sugs{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:860px){
     .kpis{grid-template-columns:repeat(2,1fr)}
     .grid{grid-template-columns:1fr}
     .p4pstats{grid-template-columns:repeat(2,1fr)}
-    #acctTable{font-size:10.5px}
+    .sugs{grid-template-columns:1fr}
+    .ahint{display:none}
   }
 </style>
 </head>
@@ -185,6 +238,17 @@
 
   <section class="kpis" id="kpis"></section>
 
+  <!-- 流量提升：KPI 下方行动条 -->
+  <section class="actions" id="cardActions">
+    <div class="ahead">
+      <span class="abadge">提升建议</span>
+      <b id="sugCount"></b>
+      <span class="ahint">按当前区间规则自算 · 非平台官方原文 · 点击卡片跳到对应板块</span>
+      <button class="atoggle" id="sugToggle" type="button">展开全部</button>
+    </div>
+    <div id="suggestions" class="sugs"></div>
+  </section>
+
   <section class="grid">
     <div class="col">
       <div class="card">
@@ -194,7 +258,7 @@
     </div>
 
     <div class="col">
-      <div class="card">
+      <div class="card" id="cardChannel">
         <h3>渠道流量对比 <em>本期 vs 上期 · 访客人次</em></h3>
         <div class="legend">
           <span><i style="background:linear-gradient(90deg,#0891b2,#22d3ee)"></i>本期</span>
@@ -203,7 +267,7 @@
         <div id="channels" style="display:grid;grid-template-columns:1fr 1fr;gap:0 26px"></div>
       </div>
 
-      <div class="card">
+      <div class="card" id="cardTrend">
         <h3>流量趋势 <em id="trendSub">访客人数 · 商机量</em></h3>
         <div class="legend">
           <span><i style="background:#22d3ee"></i>访客</span>
@@ -217,7 +281,7 @@
         <svg class="chart" id="inqbar" viewBox="0 0 900 120" preserveAspectRatio="none" style="height:120px"></svg>
       </div>
 
-      <div class="card">
+      <div class="card" id="cardP4P">
         <h3>直通车（全站推）<em>每日花费与全站商机</em></h3>
         <div class="p4pstats" id="p4pstats"></div>
         <div class="legend">
@@ -229,12 +293,24 @@
     </div>
 
     <div class="col">
-      <div class="card">
+      <div class="card" id="cardTeam">
+        <h3>责任到人 <em id="teamSub">区间汇总</em></h3>
+        <div class="tabs" id="teamTabs">
+          <button data-k="amt" class="on">成交额</button>
+          <button data-k="uv">商机访客</button>
+          <button data-k="imp">曝光</button>
+          <button data-k="rtime">回复速度</button>
+        </div>
+        <div id="accounts" class="team"></div>
+        <div class="note">点击成员查看明细 · 数据参谋「员工经营效果」逐日汇总；成交额含起草与预付订单</div>
+      </div>
+
+      <div class="card" id="cardCountry">
         <h3>全球访客分布 <em>TOP 12 · 访客人次</em></h3>
         <div id="countries"></div>
       </div>
 
-      <div class="card">
+      <div class="card" id="cardProducts">
         <h3>商品曝光 TOP <em>最新快照 · 不随区间变化</em></h3>
         <table>
           <thead><tr><th>商品</th><th>曝光</th><th>点击</th><th>访客</th><th>询盘</th></tr></thead>
@@ -244,28 +320,22 @@
     </div>
   </section>
 
-  <section class="grid2">
-    <div class="card">
-      <h3>责任到人 <em>区间汇总 · 按成交额排序</em></h3>
-      <table id="acctTable">
-        <thead><tr><th>成员</th><th>曝光</th><th>点击</th><th>商机访客</th><th>成交额</th><th>订单</th><th>回复率</th><th>平均回复</th><th>5分钟回复率</th></tr></thead>
-        <tbody id="accounts"></tbody>
-      </table>
-      <div class="note">口径：数据参谋「员工经营效果」按天汇总；平均回复为区间内有回复记录的日均值（分钟）；成交额含起草与预付订单。</div>
-    </div>
-
-    <div class="card">
-      <h3>流量提升 <em id="sugCount"></em></h3>
-      <div id="suggestions" class="sugs"></div>
-      <div class="note">以上为根据当前区间数据按规则生成的优化提示（非平台官方原文）。</div>
-    </div>
-  </section>
-
   <footer>
     <span>数据来源：阿里巴巴国际站数据参谋（本地数据集汇总）· 直通车：全站推报表</span>
     <span>数据生成 <b id="gen"></b> ｜ 区间内人数为逐日累计，非去重</span>
   </footer>
 </div>
+
+<!-- 成员明细抽屉 -->
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dhead"><div class="who big"><i id="dIni"></i><div><b id="dName"></b><span id="dRange"></span></div></div><button class="dclose" id="dClose" type="button">×</button></div>
+  <div class="dstats" id="dStats"></div>
+  <div class="dsec">逐日曝光 / 商机访客</div>
+  <svg class="chart" id="dChart" viewBox="0 0 600 150" preserveAspectRatio="none" style="height:150px"></svg>
+  <div class="dsec">团队对比</div>
+  <div id="dCompare"></div>
+</aside>
 
 <script>
 const CN={ "United States":"美国", "Spain":"西班牙", "Philippines":"菲律宾", "Mexico":"墨西哥", "Canada":"加拿大",
@@ -539,94 +609,171 @@ function render(i0,i1){
 }
 
 /* ---------- 责任到人 ---------- */
-function renderAccounts(i0,i1){
+let TEAM=[], TEAM_K='amt', TEAM_RANGE=[0,0];
+const TEAM_KEYS={
+  amt:{label:'成交额', fmt:v=>v?'$'+fmt(v):'—', desc:false},
+  uv:{label:'商机访客', fmt:v=>v?fmt(v):'—', desc:false},
+  imp:{label:'曝光', fmt:v=>v?fmt(v):'—', desc:false},
+  rtime:{label:'平均回复', fmt:v=>v!=null?Math.round(v*60)+' 秒':'—', desc:true}
+};
+function teamStats(i0,i1){
   const A=DATA.accounts;
-  const tb=$('#accounts');
-  if(!A||!A.accounts||!A.accounts.length){
-    tb.innerHTML='<tr><td colspan="9" style="color:var(--dim2)">员工维度数据暂未接入</td></tr>';
-    return;
-  }
-  const list=A.accounts.filter(p=>p.name!=='全部账号').map(p=>{
-    const s=p.s, sl=(f)=>s[f].slice(i0,i1+1);
+  if(!A||!A.accounts||!A.accounts.length) return [];
+  return A.accounts.filter(p=>p.name!=='全部账号').map(p=>{
+    const s=p.s, sl=f=>(s[f]||[]).slice(i0,i1+1);
     const sum=f=>sl(f).reduce((a,v)=>a+(v||0),0);
     const avgPos=f=>{const v=sl(f).filter(x=>x!=null&&x>0); return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;};
-    return {name:p.name, imp:sum('impression'), clk:sum('clicks'), uv:sum('uvFbAtm'), amt:sum('rcvdAmt'),
-      ord:sum('prepayMordCnt')+sum('drawupMordCnt'), reply:avgPos('replyRate'), rtime:avgPos('replyAvgTime'), five:avgPos('fst5minReplyRate30d')};
-  }).sort((a,b)=>b.amt-a.amt||b.imp-a.imp);
-  const maxImp=Math.max(...list.map(x=>x.imp),1);
-  tb.innerHTML=list.map(p=>{
-    const ini=p.name.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();
-    const idle=p.imp===0&&p.amt===0;
-    return `<tr${idle?' style="opacity:.45"':''}>
-      <td><div class="who"><i>${ini}</i><span>${p.name}</span></div></td>
-      <td>${p.imp?fmt(p.imp):'—'}</td>
-      <td>${p.clk?fmt(p.clk):'—'}</td>
-      <td>${p.uv?fmt(p.uv):'—'}</td>
-      <td style="color:${p.amt?'var(--green)':'var(--dim2)'}">${p.amt?'$'+fmt(p.amt):'—'}</td>
-      <td>${p.ord||'—'}</td>
-      <td>${p.reply!=null?(p.reply*100).toFixed(1)+'%':'—'}</td>
-      <td>${p.rtime!=null?Math.round(p.rtime*60)+' 秒':'—'}</td>
-      <td>${p.five!=null?(p.five*100).toFixed(1)+'%':'—'}</td>
-    </tr>`;
-  }).join('');
+    return {name:p.name, ini:p.name.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase(),
+      imp:sum('impression'), clk:sum('clicks'), uv:sum('uvFbAtm'), amt:sum('rcvdAmt'),
+      ord:sum('prepayMordCnt')+sum('drawupMordCnt'), reply:avgPos('replyRate'), rtime:avgPos('replyAvgTime'),
+      five:avgPos('fst5minReplyRate30d'), rfq:sum('reviewedRfq'), newp:sum('newProductCount'),
+      dImp:sl('impression'), dUv:sl('uvFbAtm')};
+  });
 }
+function renderAccounts(i0,i1){
+  TEAM_RANGE=[i0,i1];
+  TEAM=teamStats(i0,i1);
+  drawTeam();
+}
+function drawTeam(){
+  const box=$('#accounts');
+  if(!TEAM.length){ box.innerHTML='<div class="note">员工维度数据暂未接入</div>'; return; }
+  const K=TEAM_KEYS[TEAM_K];
+  const active=TEAM.filter(p=>p.imp>0||p.amt>0);
+  const idle=TEAM.filter(p=>!(p.imp>0||p.amt>0));
+  active.sort((a,b)=>{
+    const x=a[TEAM_K], y=b[TEAM_K];
+    if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1;
+    return K.desc? x-y : y-x;
+  });
+  const vals=active.map(p=>p[TEAM_K]).filter(v=>v!=null&&v>0);
+  const mx=Math.max(...vals,1), mn=Math.min(...vals,mx);
+  const w=v=>{ if(v==null||v<=0) return 0; return K.desc? Math.max(8,(mn/v)*100) : Math.max(4,v/mx*100); };
+  const subOf=p=>`点击 ${fmt(p.clk)} · 订单 ${p.ord||0} · 5分钟回复 ${p.five!=null?(p.five*100).toFixed(0)+'%':'—'}`;
+  const row=(p,i,isIdle)=>`<div class="mem ${isIdle?'idle':'r'+(i+1)}" data-name="${p.name}" title="点击查看 ${p.name} 明细">
+      <span class="rk">${isIdle?'—':i+1}</span><i>${p.ini}</i>
+      <div class="nm"><b>${p.name}</b>${isIdle?'<small>区间内无曝光与成交</small>':`<small>${subOf(p)}</small><div class="bar"><i style="width:${w(p[TEAM_K])}%"></i></div>`}</div>
+      <span class="val">${isIdle?'—':K.fmt(p[TEAM_K])}</span></div>`;
+  box.innerHTML=active.map((p,i)=>row(p,i,false)).join('')+idle.map(p=>row(p,0,true)).join('');
+  $('#teamSub').textContent=`按${K.label}${K.desc?'（越快越前）':''}排序 · ${active.length} 人有业绩`;
+  box.querySelectorAll('.mem').forEach(el=>el.addEventListener('click',()=>openMember(el.dataset.name)));
+}
+function openMember(name){
+  const p=TEAM.find(x=>x.name===name); if(!p) return;
+  const [i0,i1]=TEAM_RANGE, d=DATA.daily.dates;
+  $('#dIni').textContent=p.ini; $('#dName').textContent=p.name;
+  $('#dRange').textContent=`${d[i0]} ~ ${d[i1]} · ${i1-i0+1} 天`;
+  const st=[
+    ['成交额',p.amt?'$'+fmt(p.amt):'—',`订单 ${p.ord||0} 笔`],
+    ['商机访客',fmt(p.uv),`曝光 ${fmt(p.imp)} · 点击 ${fmt(p.clk)}`],
+    ['点击率',p.imp?(p.clk/p.imp*100).toFixed(2)+'%':'—','点击 ÷ 曝光'],
+    ['平均回复',p.rtime!=null?Math.round(p.rtime*60)+' 秒':'—',`回复率 ${p.reply!=null?(p.reply*100).toFixed(1)+'%':'—'}`],
+    ['5分钟回复率',p.five!=null?(p.five*100).toFixed(1)+'%':'—','近30天滚动口径，取区间日均'],
+    ['处理RFQ / 新发品',`${p.rfq||0} / ${p.newp||0}`,'区间累计']
+  ];
+  $('#dStats').innerHTML=st.map(x=>`<div><div class="pl">${x[0]}</div><div class="pv">${x[1]}</div><div class="pm">${x[2]}</div></div>`).join('');
+  // mini chart
+  const W=600,H=150,pad=18, n=p.dImp.length;
+  const mI=Math.max(...p.dImp.map(v=>v||0),1), mU=Math.max(...p.dUv.map(v=>v||0),1);
+  const bw=(W-pad*2)/Math.max(n,1);
+  let g='';
+  p.dImp.forEach((v,i)=>{const h=(v||0)/mI*(H-pad*2); g+=`<rect x="${pad+i*bw+bw*.15}" y="${H-pad-h}" width="${bw*.7}" height="${h}" fill="#1e3a5f"/>`;});
+  const pts=p.dUv.map((v,i)=>`${pad+i*bw+bw/2},${H-pad-(v||0)/mU*(H-pad*2)}`).join(' ');
+  g+=`<polyline points="${pts}" fill="none" stroke="#22d3ee" stroke-width="2"/>`;
+  g+=`<text x="${pad}" y="12" fill="#5d6c85" font-size="10">柱：曝光（峰值 ${fmt(mI)}）  线：商机访客（峰值 ${mU}）</text>`;
+  $('#dChart').innerHTML=g;
+  // compare
+  const K=TEAM_KEYS[TEAM_K];
+  const arr=TEAM.filter(x=>x.imp>0||x.amt>0);
+  const mxv=Math.max(...arr.map(x=>x[TEAM_K]||0),1);
+  $('#dCompare').innerHTML=`<div class="note" style="margin:0 0 8px">当前排序指标：${K.label}</div>`+arr.map(x=>`<div class="cmp ${x.name===p.name?'me':''}"><span>${x.name}</span><div class="tr"><i style="width:${(x[TEAM_K]||0)/mxv*100}%"></i></div><span>${K.fmt(x[TEAM_K])}</span></div>`).join('');
+  $('#mask').classList.add('on'); $('#drawer').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false');
+}
+function closeMember(){ $('#mask').classList.remove('on'); $('#drawer').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); }
 
 /* ---------- 流量提升（规则自算） ---------- */
+let SUG_OPEN=false;
+function jumpTo(id){
+  const el=document.getElementById(id); if(!el) return;
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
 function renderSuggestions(i0,i1,ctx){
-  const {cur,prv,hasPrev,rows,ctry,avgReply}=ctx;
+  const {rows,ctry,avgReply}=ctx;
   const sug=[];
   const short=s=>s.length>26?s.slice(0,26)+'…':s;
 
-  // 1. 商品点击率
   const prods=(DATA.meta.products||[]);
   const low=prods.filter(p=>p.imp>=60&&p.clk/p.imp<0.02).sort((a,b)=>b.imp-a.imp)[0];
-  if(low) sug.push({lvl:'hi',tag:'商品',act:'优化主图 / 标题',
-    text:`「${short(low.name)}」曝光 <b>${low.imp}</b> 次仅 <b>${low.clk}</b> 次点击（点击率 ${(low.clk/low.imp*100).toFixed(1)}%），建议更换首图并补齐核心关键词。`});
+  if(low) sug.push({lvl:'hi',tag:'商品',act:'优化主图 / 标题',to:'cardProducts',
+    text:`「${short(low.name)}」曝光 <b>${low.imp}</b> 次仅 <b>${low.clk}</b> 次点击（${(low.clk/low.imp*100).toFixed(1)}%），建议更换首图并补齐核心关键词。`});
 
-  // 2. 直通车
   const seg=DATA.p4p.slice(i0,i1+1).filter(x=>x);
   if(seg.length){
     const cost=seg.reduce((s,x)=>s+x.cost,0), leads=seg.reduce((s,x)=>s+x.leads,0), ord=seg.reduce((s,x)=>s+x.orders,0);
     const cpl=leads?cost/leads:0;
-    if(leads===0) sug.push({lvl:'hi',tag:'直通车',act:'检查投放设置',text:`区间花费 <b>¥${fmt(cost)}</b> 但全站商机为 0，建议检查出价与关键词匹配。`});
-    else if(ord===0) sug.push({lvl:'hi',tag:'直通车',act:'优化落地页与询盘跟进',text:`花费 <b>¥${fmt(cost)}</b> 带来 <b>${fmt(leads)}</b> 个商机（商机成本 ¥${cpl.toFixed(2)}），但订单为 0，建议检查承接页与询盘转化路径。`});
-    else if(cpl>80) sug.push({lvl:'mid',tag:'直通车',act:'收窄低效词',text:`商机成本 ¥${cpl.toFixed(2)} 偏高，建议暂停高花费低商机计划。`});
+    if(leads===0) sug.push({lvl:'hi',tag:'直通车',act:'检查投放设置',to:'cardP4P',text:`区间花费 <b>¥${fmt(cost)}</b> 但全站商机为 0，建议检查出价与关键词匹配。`});
+    else if(ord===0) sug.push({lvl:'hi',tag:'直通车',act:'优化承接与跟进',to:'cardP4P',text:`花费 <b>¥${fmt(cost)}</b> 带来 <b>${fmt(leads)}</b> 个商机（¥${cpl.toFixed(2)}/个），但订单为 0，建议检查承接页与询盘转化路径。`});
+    else if(cpl>80) sug.push({lvl:'mid',tag:'直通车',act:'收窄低效词',to:'cardP4P',text:`商机成本 ¥${cpl.toFixed(2)} 偏高，建议暂停高花费低商机计划。`});
   } else {
-    sug.push({lvl:'mid',tag:'直通车',act:'开启投放',text:'当前区间没有直通车花费记录，如需放大流量可考虑开启全站推。'});
+    sug.push({lvl:'mid',tag:'直通车',act:'开启投放',to:'cardP4P',text:'当前区间没有直通车花费记录，如需放大流量可考虑开启全站推。'});
   }
 
-  // 3. 渠道
   const tot=rows.reduce((s,x)=>s+x.cur,0)||1;
   const topCh=rows[0];
-  if(topCh && topCh.name==='其他' && topCh.cur/tot>0.25) sug.push({lvl:'mid',tag:'渠道',act:'核对渠道归因',
-    text:`「其他」渠道占访客 <b>${(topCh.cur/tot*100).toFixed(1)}%</b>，归因不清晰，建议在数据参谋核对来源后再做预算分配。`});
-  else if(topCh) sug.push({lvl:'low',tag:'渠道',act:'加大第一来源投入',
+  if(topCh && topCh.name==='其他' && topCh.cur/tot>0.25) sug.push({lvl:'mid',tag:'渠道',act:'核对渠道归因',to:'cardChannel',
+    text:`「其他」渠道占访客 <b>${(topCh.cur/tot*100).toFixed(1)}%</b>，归因不清晰，建议在数据参谋核对来源后再分配预算。`});
+  else if(topCh) sug.push({lvl:'low',tag:'渠道',act:'加大第一来源投入',to:'cardChannel',
     text:`「${topCh.name}」是第一来源（<b>${fmt(topCh.cur)}</b> 人次，占 ${(topCh.cur/tot*100).toFixed(1)}%），建议继续加投该渠道关键词。`});
 
-  // 4. 响应速度
-  if(avgReply!=null && avgReply>60) sug.push({lvl:'hi',tag:'响应',act:'提升回复速度',text:`平均回复 <b>${avgReply} 秒</b>，高于 60 秒，建议配置快捷短语与自动接待。`});
-  else if(avgReply!=null) sug.push({lvl:'low',tag:'响应',act:'保持',text:`平均回复 <b>${avgReply} 秒</b>，响应速度良好，可把 5 分钟回复率作为团队考核项。`});
+  // 团队：回复最慢 / 无业绩成员
+  if(TEAM.length){
+    const act=TEAM.filter(p=>p.rtime!=null&&p.imp>0);
+    const slow=act.sort((a,b)=>b.rtime-a.rtime)[0];
+    if(slow && slow.rtime*60>60) sug.push({lvl:'hi',tag:'团队',act:'提升回复速度',to:'cardTeam',text:`${slow.name} 平均回复 <b>${Math.round(slow.rtime*60)} 秒</b>，为团队最慢，建议配置快捷短语。`});
+    const idle=TEAM.filter(p=>p.imp===0&&p.amt===0);
+    if(idle.length) sug.push({lvl:'low',tag:'团队',act:'分配商品与询盘',to:'cardTeam',text:`${idle.map(x=>x.name).join('、')} 区间内无曝光与成交，建议确认账号分工或回收商品。`});
+  }
+  if(avgReply!=null && avgReply>60) sug.push({lvl:'hi',tag:'响应',act:'提升回复速度',to:'cardTeam',text:`全店平均回复 <b>${avgReply} 秒</b>，高于 60 秒，建议配置快捷短语与自动接待。`});
 
-  // 5. 市场集中度
   if(ctry.length){
-    const cTot=ctry.reduce((s,x)=>s+x.uv,0)||1;
-    const c0=ctry[0];
-    if(c0.uv/cTot>0.35) sug.push({lvl:'mid',tag:'市场',act:'拓展第二市场',text:`${c0.name} 占访客 <b>${(c0.uv/cTot*100).toFixed(1)}%</b>，集中度偏高，建议用多语言详情页拓展第二市场。`});
+    const cTot=ctry.reduce((s,x)=>s+x.uv,0)||1, c0=ctry[0];
+    if(c0.uv/cTot>0.35) sug.push({lvl:'mid',tag:'市场',act:'拓展第二市场',to:'cardCountry',text:`${c0.name} 占访客 <b>${(c0.uv/cTot*100).toFixed(1)}%</b>，集中度偏高，建议用多语言详情页拓展第二市场。`});
   }
 
-  sug.sort((a,b)=>({hi:0,mid:1,low:2}[a.lvl]-{hi:0,mid:1,low:2}[b.lvl]));
-  $('#sugCount').textContent=sug.length+' 条建议';
-  $('#suggestions').innerHTML=sug.slice(0,5).map((x,i)=>`
-    <div class="sug ${x.lvl==='low'?'':x.lvl}">
+  const ord={hi:0,mid:1,low:2};
+  sug.sort((a,b)=>ord[a.lvl]-ord[b.lvl]);
+  const hi=sug.filter(x=>x.lvl==='hi').length;
+  $('#sugCount').textContent=`${sug.length} 条${hi?` · ${hi} 条优先`:''}`;
+  $('#suggestions').innerHTML=sug.map((x,i)=>`
+    <button type="button" class="sug ${x.lvl==='low'?'':x.lvl}${i>=3?' extra':''}" data-to="${x.to}">
       <div class="no">${i+1}</div>
-      <div>
+      <div style="min-width:0">
         <div class="tt">${x.tag} · ${x.act}<em>${x.lvl==='hi'?'优先':x.lvl==='mid'?'建议':'参考'}</em></div>
         <div class="dd">${x.text}</div>
       </div>
-    </div>`).join('');
+      <span class="go">›</span>
+    </button>`).join('');
+  $('#suggestions').querySelectorAll('.sug').forEach(el=>el.addEventListener('click',()=>jumpTo(el.dataset.to)));
+  const tg=$('#sugToggle');
+  tg.style.display=sug.length>3?'':'none';
+  $('#cardActions').classList.toggle('open',SUG_OPEN);
+  tg.textContent=SUG_OPEN?'收起':`展开全部 (${sug.length})`;
 }
 
 /* ---------- events ---------- */
+document.querySelectorAll('#teamTabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#teamTabs button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); TEAM_K=b.dataset.k; drawTeam();
+}));
+$('#sugToggle').addEventListener('click',()=>{
+  SUG_OPEN=!SUG_OPEN; $('#cardActions').classList.toggle('open',SUG_OPEN);
+  const n=$('#suggestions').children.length;
+  $('#sugToggle').textContent=SUG_OPEN?'收起':`展开全部 (${n})`;
+});
+$('#mask').addEventListener('click',closeMember);
+$('#dClose').addEventListener('click',closeMember);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeMember(); });
 function applyCustom(){
   const a=$('#dStart').value, b=$('#dEnd').value;
   if(!a||!b) return;
